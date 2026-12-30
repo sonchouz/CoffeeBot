@@ -9,6 +9,7 @@ from aiogram.exceptions import TelegramNetworkError
 
 from config import BOT_TOKEN
 from handlers.start import router as start_router
+from handlers.promotions import start_server
 
 
 async def main():
@@ -34,6 +35,8 @@ async def main():
         await bot.delete_webhook(
             drop_pending_updates=True
         )
+
+        await start_server()
 
         print("Бот запущен!")
         await dp.start_polling(bot)
